@@ -1,0 +1,4 @@
+_backup_*/
+media/vote/*.png
+tools/
+.env*
