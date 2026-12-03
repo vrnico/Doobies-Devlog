@@ -268,6 +268,13 @@ blockquote{
 .fallback{font:600 13px/1.5 system-ui;color:#5d5646;padding:0 8px 12px;text-align:center}
 .fallback a{color:#a8461f}
 
+/* ---------- cleanup: watch, slop teaser, folded log ---------- */
+.btns.left{justify-content:flex-start;margin-top:1.4em}
+.slop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:30px;align-items:center}
+.slop img{width:100%;border:1px solid var(--line);border-radius:13px}
+.older{margin-top:2.6em}
+.older summary{cursor:pointer;font:800 15px/1 system-ui;padding:15px 22px;border:1px solid var(--line);border-radius:9px;display:inline-block}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
 .frow{display:flex;gap:1.6em;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--dim)}
@@ -394,10 +401,10 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
 <nav class="nav">
   <div class="shell">
     <a class="brand" href="#top"><span class="dot"></span>doobies</a>
+    <a class="lnk" href="#watch">Watch</a>
     <a class="lnk" href="#game">The game</a>
-    <a class="lnk" href="#cast">Who's in it</a>
-    <a class="lnk" href="#log">Devlog</a>
     <a class="lnk" href="#vote">Vote</a>
+    <a class="lnk" href="./ai-policy.html">AI policy</a>
     <a class="live" id="tw-nav" data-live href="https://www.twitch.tv/tiny_neek" target="_blank" rel="noopener" hidden><span class="pulse tw"></span>Live on Twitch</a>
     <a class="cta" href="#playtest">Playtest it</a>
   </div>
@@ -423,7 +430,7 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
 
     <div class="btns">
       <a class="btn" href="#playtest">HELP ME PLAYTEST</a>
-      <a class="btn ghost" href="#log">Read the log</a>
+      <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLOuOft0iEoF4" target="_blank" rel="noopener">&#9654; Watch the series</a>
     </div>
 
     <div class="status" id="tw-idle"><span class="pulse"></span>Playable online. No public build yet.</div>
@@ -431,36 +438,16 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
   </div>
 </header>
 
-<div class="shell">
-  <div class="dots">
-    <i style="background:var(--pink)"></i>
-    <i style="background:var(--green)"></i>
-    <i style="background:var(--blue)"></i>
-    <i style="background:var(--orange)"></i>
-    <i style="background:var(--cyan)"></i>
-    <i style="background:var(--lime)"></i>
-  </div>
-
-  <div class="facts">
-    <div><b style="color:var(--pink)">4-10</b><span>players</span><span class="m">local or online</span></div>
-    <div><b style="color:var(--green)">6</b><span>minigames</span><span class="m">playable now</span></div>
-    <div><b style="color:var(--blue)">178</b><span>tests green</span><span class="m">151 rules, 27 netcode 100% Claude hallucinated happy paths</span></div>
-    <div><b style="color:var(--orange)">32</b><span>3D assets</span><span class="m">all made in house!</span></div>
-  </div>
-</div>
-
-<!-- ==================== VOTE ====================
-     Cards are drawn by the vote script at the bottom from its GAMES list,
-     so this block stays empty on disk. New round: swap the images in
-     media/vote/, edit GAMES there and in api/vote.js, bump POLL in both. -->
-<section id="vote">
+<!-- ==================== WATCH ====================
+     New video? Change the id and title in the iframe and the heading. -->
+<section id="watch">
   <div class="shell">
-    <p class="eyebrow">You pick</p>
-    <h2 class="h2">Pick the next minigame.</h2>
-    <p class="lede">Whichever one wins, I build in the next video. Flip a card to see what it is. One vote each.
-      Missed the last one? <a href="#log">Watch it here</a>.</p>
-    <div class="vote-grid" id="vote-cards"></div>
-    <p class="vote-note" id="vote-status"></p>
+    <p class="eyebrow">Newest video</p>
+    <h2 class="h2">First playtest of my slop game.</h2>
+    <figure class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/IZ89f5tk-K4" title="First Playtest of My Slop Game" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </figure>
+    <div class="btns left"><a class="btn ghost" href="https://www.youtube.com/playlist?list=PLOuOft0iEoF4" target="_blank" rel="noopener">&#9654; Watch the whole series on YouTube</a></div>
   </div>
 </section>
 
@@ -495,32 +482,68 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
   </div>
 </section>
 
-<!-- ==================== CAST ==================== -->
-<section id="cast" style="padding-top:0">
+<!-- ==================== VOTE ====================
+     Cards are drawn by the vote script at the bottom from its GAMES list,
+     so this block stays empty on disk. New round: swap the images in
+     media/vote/, edit GAMES there and in api/vote.js, bump POLL in both. -->
+<section id="vote">
   <div class="shell">
-    <p class="eyebrow">Who's in it</p>
-    <h2 class="h2">Two of them want your money.</h2>
+    <p class="eyebrow">You pick</p>
+    <h2 class="h2">Pick the next minigame.</h2>
+    <p class="lede">Whichever one wins, I build in the next video. Flip a card to see what it is. One vote each.
+      Missed the last one? <a href="#watch">Watch it here</a>.</p>
+    <div class="vote-grid" id="vote-cards"></div>
+    <p class="vote-note" id="vote-status"></p>
+  </div>
+</section>
 
-    <div class="cast">
-      <div class="card">
-        <img src="./shots/squirma.jpg" loading="lazy" alt="Squirma from the front, three-quarter and side, rendered from her rig test">
-        <div class="body">
-          <h3><span class="who">The hustler</span>Squirma</h3>
-          <p>Tall, yellow, very long arms, red bikini. She sells dubs for twelve doinks and
-            she always comes out ahead. Generous to whoever is losing, greedy toward whoever
-            is winning. Same line either way.</p>
+<!-- ==================== PLAYTEST ==================== -->
+<section id="playtest">
+  <div class="shell">
+    <div class="dots" style="margin-top:0">
+      <i style="background:var(--lime)"></i>
+      <i style="background:var(--cyan)"></i>
+      <i style="background:var(--orange)"></i>
+      <i style="background:var(--blue)"></i>
+      <i style="background:var(--green)"></i>
+      <i style="background:var(--pink)"></i>
+    </div>
+
+    <p class="eyebrow">The one ask</p>
+    <h2 class="h2">Come and break it with me!</h2>
+    <p class="lede">A party game can't be tested alone. I need groups of four to ten
+      who'll play something half finished and tell me the truth about it. (maybe even stream with me and get some sweet sweet dev credit!)</p>
+
+    <div class="ask">
+      <p style="font-weight:800;font-size:17px">What you're signing up for</p>
+      <ul class="asklist">
+        <li>A build, sent when there's one worth playing. Windows first.</li>
+        <li>One session, 30 to 60 minutes, whenever suits you.</li>
+        <li>Honest feedback. Especially if it was boring.</li>
+        <li>No newsletter. I'll only email you about playing.</li>
+      </ul>
+
+      <div class="formcard">
+        <div class="bar"><span class="dot"></span>Squeem says: fill this in</div>
+        <div class="inner">
+          <iframe data-tally-src="https://tally.so/embed/gDV92l?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" title="Doobies playtest sign-up"></iframe>
         </div>
-      </div>
-      <div class="card">
-        <img src="./shots/online.jpg" loading="lazy" alt="A networked game in progress with the host panel top right">
-        <div class="body">
-          <h3><span class="who">The mark</span>Your friends</h3>
-          <p>Four to ten of them, online or sat next to you. One person hosts, everyone rolls
-            for turn order, and the board sorts out the rest. Empty seats fill with CPU
-            players.</p>
-        </div>
+        <p class="fallback">Form not loading? <a href="https://tally.so/r/gDV92l" target="_blank" rel="noopener">Open it in a new tab</a></p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ==================== AI POLICY TEASER ==================== -->
+<section id="slop">
+  <div class="shell slop">
+    <div>
+      <p class="eyebrow">AI policy</p>
+      <h2 class="h2">Yes, it's slop.</h2>
+      <p class="lede">AI makes pretty much everything in this game. I wrote down exactly what.</p>
+      <div class="btns left"><a class="btn ghost" href="./ai-policy.html">Read the AI policy</a></div>
+    </div>
+    <img src="./media/slop/more-slop.png" loading="lazy" width="393" height="106" alt="YouTube comment: you are painting over the slop WITH MORE SLOP.">
   </div>
 </section>
 
@@ -546,6 +569,9 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
         <figcaption><b>YOUTUBE</b> · <a href="https://youtu.be/TGj-fKpbVLQ" target="_blank" rel="noopener">Is My Party Game Slop? Grading Doobies</a></figcaption>
       </figure>
     </article>
+
+    <details class="older">
+      <summary>Older entries</summary>
 
     <article class="entry">
       <div class="meta"><span class="date">Aug 3, 2026</span><span class="chip">Netcode</span></div>
@@ -605,43 +631,7 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
         somewhere a stranger can see it.</div>
     </article>
 
-  </div>
-</section>
-
-<!-- ==================== PLAYTEST ==================== -->
-<section id="playtest">
-  <div class="shell">
-    <div class="dots" style="margin-top:0">
-      <i style="background:var(--lime)"></i>
-      <i style="background:var(--cyan)"></i>
-      <i style="background:var(--orange)"></i>
-      <i style="background:var(--blue)"></i>
-      <i style="background:var(--green)"></i>
-      <i style="background:var(--pink)"></i>
-    </div>
-
-    <p class="eyebrow">The one ask</p>
-    <h2 class="h2">Come and break it with me!</h2>
-    <p class="lede">A party game can't be tested alone. I need groups of four to ten
-      who'll play something half finished and tell me the truth about it. (maybe even stream with me and get some sweet sweet dev credit!)</p>
-
-    <div class="ask">
-      <p style="font-weight:800;font-size:17px">What you're signing up for</p>
-      <ul class="asklist">
-        <li>A build, sent when there's one worth playing. Windows first.</li>
-        <li>One session, 30 to 60 minutes, whenever suits you.</li>
-        <li>Honest feedback. Especially if it was boring.</li>
-        <li>No newsletter. I'll only email you about playing.</li>
-      </ul>
-
-      <div class="formcard">
-        <div class="bar"><span class="dot"></span>Squeem says: fill this in</div>
-        <div class="inner">
-          <iframe data-tally-src="https://tally.so/embed/gDV92l?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="700" frameborder="0" marginheight="0" marginwidth="0" title="Doobies playtest sign-up"></iframe>
-        </div>
-        <p class="fallback">Form not loading? <a href="https://tally.so/r/gDV92l" target="_blank" rel="noopener">Open it in a new tab</a></p>
-      </div>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -649,7 +639,9 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
   <div class="shell">
     <div class="frow">
       <a href="mailto:hello@nicodaunt.com">hello@nicodaunt.com</a>
-      <a href="https://tally.so/r/gDV92l" target="_blank" rel="noopener">Playtest sign-up</a>
+      <a href="#playtest">Playtest sign-up</a>
+      <a href="https://www.youtube.com/playlist?list=PLOuOft0iEoF4" target="_blank" rel="noopener">YouTube</a>
+      <a href="./ai-policy.html">AI policy</a>
       <a href="https://github.com/vrnico/Doobies-Devlog" target="_blank" rel="noopener">Source</a>
     </div>
     <p class="fnote">Every screenshot on this page is the real game, taken the day it's dated.</p>
@@ -704,8 +696,6 @@ footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
 (function(){
   var POLL  = 'round1';                 // keep in step with api/vote.js
   var GAMES = [                         // and so is this list
-    {id:'doobarkle',      name:'Doobarkle',      split:'Free for all', preset:'gold',
-     desc:'Push-your-luck dice, like Farkle. Throw six dice, keep the ones that score, throw again. Score nothing and you bust and lose the lot. The host, a talking die named Roll, eggs you on the whole time.'},
     {id:'skunky-doobie',  name:'Skunky Doobie',  split:'1 vs 9',       preset:'cosmos',
      desc:'One player is a great horned owl. Everyone else is a doobie in a skunk costume. The owl swoops in silent and grabs you. You can spray it, but owls can barely smell, so good luck.'},
     {id:'hot-potato',     name:'Hot Potato',     split:'Free for all', preset:'bursts',
@@ -1336,6 +1326,8 @@ void main() {
     call('GET').then(function(d){
       if (d.status !== 200) { buttons(false); say('Voting opens soon.'); return; }
       var mine = d.mine || store(MINE_KEY);
+      // a vote for a card that has since left the poll doesn't count; let them pick again
+      if (!SHOWN.some(function(g){ return g.id === mine; })) mine = null;
       if (mine) results(d, mine);
     }).catch(function(){ buttons(false); say('Voting opens soon.'); });
   });

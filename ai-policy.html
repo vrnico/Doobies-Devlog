@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doobies: AI policy</title>
+<meta name="description" content="AI makes pretty much everything in Doobies. Here is exactly what.">
+<link rel="icon" href="./logo.gif">
+<style id="page-css">
+:root{
+  --pink:#ef4c86;
+  --green:#54cf33;
+  --blue:#6aa8dd;
+  --orange:#f0794f;
+  --cyan:#8ad6d4;
+  --lime:#d7dc82;
+  --twitch:#9146ff;
+
+  --ink:#f4f2ee;
+  --dim:#9a9aa4;
+  --dimmer:#6f6f79;
+  --paper:#0c0d10;
+  --panel:#15171c;
+  --panel2:#1b1e24;
+  --line:rgba(255,255,255,.11);
+  --line2:rgba(255,255,255,.055);
+  --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;
+  --shell:min(1080px,100% - 44px);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
+body{
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 460px at 50% -180px,rgba(239,76,134,.15),transparent 70%),
+    radial-gradient(700px 380px at 88% 4%,rgba(106,168,221,.10),transparent 70%);
+  background-repeat:no-repeat;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+
+.shell{width:var(--shell);margin-inline:auto}
+.eyebrow{
+  font:700 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--dimmer);
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:saturate(1.4) blur(14px);
+  background:rgba(12,13,16,.82);border-bottom:1px solid var(--line2);
+}
+.nav .shell{display:flex;align-items:center;gap:8px;height:58px}
+.brand{
+  font:900 17px/1 system-ui;letter-spacing:-.03em;text-decoration:none;
+  margin-right:auto;display:flex;align-items:center;gap:9px;
+}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--pink);flex:none}
+.nav a.lnk{
+  font:700 13px/1 system-ui;letter-spacing:-.01em;text-decoration:none;color:var(--dim);
+  padding:9px 11px;border-radius:7px;
+}
+.nav a.lnk:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.nav a.cta{
+  background:var(--pink);color:#0c0d10;padding:9px 14px;border-radius:7px;
+  font:800 13px/1 system-ui;text-decoration:none;white-space:nowrap;
+}
+.nav a.cta:hover{background:var(--green)}
+@media(max-width:620px){.nav a.lnk{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;
+  padding:clamp(44px,7vw,76px) 0 clamp(48px,7vw,76px);
+  min-height:min(700px,82vh);display:flex;align-items:center;
+}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:#0f1a12}
+.hero-bg video,.hero-bg .poster{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:blur(2.5px) saturate(1.25) brightness(.92);
+  transform:scale(1.08);
+}
+.hero-bg .poster{position:absolute;inset:0}
+.hero-bg video{position:relative;opacity:0;transition:opacity .9s ease}
+.hero-bg video.on{opacity:1}
+.scrim{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(105% 72% at 50% 46%,rgba(10,12,15,.62),rgba(10,12,15,.34) 58%,rgba(10,12,15,.66) 100%),
+    linear-gradient(180deg,rgba(12,13,16,.80) 0,rgba(12,13,16,.10) 22%,rgba(12,13,16,.30) 62%,var(--paper) 99%);
+}
+.hero .shell{position:relative;z-index:1}
+.logo{
+  width:min(560px,84%);margin:0 auto 26px;
+  filter:drop-shadow(0 6px 12px rgba(0,0,0,.65)) drop-shadow(0 20px 46px rgba(0,0,0,.75));
+}
+.tag{
+  font-size:clamp(20px,3.6vw,30px);font-weight:800;letter-spacing:-.025em;
+  line-height:1.22;max-width:17em;margin:0 auto;
+  text-shadow:0 2px 18px rgba(0,0,0,.8),0 1px 3px rgba(0,0,0,.7);
+}
+.tag em{font-style:normal;color:var(--pink)}
+.sub{
+  color:#d3d2d8;max-width:32em;margin:1em auto 0;font-size:clamp(15px,1.9vw,17px);
+  text-shadow:0 1px 14px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.7);
+}
+.btns{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:2em}
+.btn{
+  display:inline-block;text-decoration:none;font:800 15px/1 system-ui;
+  padding:15px 22px;border-radius:9px;background:var(--pink);color:#0c0d10;
+  transition:transform .12s ease,background .12s ease;
+}
+.btn:hover{background:var(--green);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+
+.status{
+  display:inline-flex;align-items:center;gap:9px;margin-top:2.2em;
+  font:600 12.5px/1 var(--mono);letter-spacing:.02em;color:#cfced6;
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 15px;
+  background:rgba(12,13,16,.62);backdrop-filter:blur(8px);
+}
+/* display:inline-flex above outranks the browser's own rule for [hidden],
+   so the attribute does nothing here without saying so explicitly. */
+.status[hidden]{display:none}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;
+  box-shadow:0 0 0 0 rgba(84,207,51,.6);animation:p 2.4s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(84,207,51,0)}100%{box-shadow:0 0 0 0 rgba(84,207,51,0)}}
+
+/* ---------- live on twitch ---------- */
+/* Both badges ship hidden and are only revealed by the twitch script, so a
+   visitor never sees a LIVE pill unless decapi said so this page load. */
+.pulse.tw{background:var(--twitch);box-shadow:0 0 0 0 rgba(145,70,255,.65);animation:tw 2.4s infinite}
+@keyframes tw{70%{box-shadow:0 0 0 9px rgba(145,70,255,0)}100%{box-shadow:0 0 0 0 rgba(145,70,255,0)}}
+
+.nav a.live{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  font:700 11.5px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:7px;
+  border:1px solid rgba(145,70,255,.55);background:rgba(145,70,255,.14);
+}
+.nav a.live:hover{background:rgba(145,70,255,.3);border-color:var(--twitch)}
+.nav a.live[hidden]{display:none}
+/* The other nav links drop away under 620px. This one must not — a phone is
+   where somebody is most likely to actually go and watch. */
+@media(max-width:620px){.nav a.live{padding:7px 10px;letter-spacing:.05em}}
+
+a.status.live{
+  text-decoration:none;color:var(--ink);border-color:rgba(145,70,255,.5);
+  background:rgba(145,70,255,.13);
+}
+a.status.live:hover{background:rgba(145,70,255,.24);border-color:var(--twitch)}
+a.status.live[hidden]{display:none}
+
+/* ---------- dots rule ---------- */
+.dots{display:flex;gap:7px;justify-content:center;margin:clamp(28px,5vw,46px) 0}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+
+/* ---------- facts ---------- */
+.facts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:13px;overflow:hidden;
+}
+.facts div{background:var(--panel);padding:1.25em 1.1em}
+.facts b{display:block;font-size:clamp(26px,4.6vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.facts span{
+  display:block;margin-top:.55em;font:700 10px/1.35 var(--mono);
+  letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+}
+.facts .m{color:var(--dimmer);text-transform:none;letter-spacing:.02em;font-size:10.5px;margin-top:.3em}
+
+/* ---------- sections ---------- */
+section{padding:clamp(44px,6.5vw,72px) 0}
+.h2{font-size:clamp(27px,5vw,42px);font-weight:900;letter-spacing:-.035em;line-height:1.05;margin-top:.45em}
+.lede{color:var(--dim);max-width:36em;margin-top:.9em;font-size:clamp(15.5px,2vw,17.5px)}
+
+/* ---------- shots ---------- */
+figure{
+  border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--panel);
+  margin-top:1.6em;
+}
+figure img{width:100%}
+figure.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+figcaption a{color:var(--ink)}
+figcaption{
+  font:600 11.5px/1.5 var(--mono);letter-spacing:.045em;color:var(--dim);
+  padding:.85em 1.05em;border-top:1px solid var(--line2);
+}
+figcaption b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:13px}
+.grid2 figure{margin-top:0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin-top:1.6em}
+.grid3 figure{margin-top:0}
+
+/* ---------- cast ---------- */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:2em}
+.card{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);
+  display:flex;flex-direction:column;
+}
+.card img{width:100%;aspect-ratio:16/8;object-fit:cover;background:#2b3340}
+.card .body{padding:1.15em 1.2em 1.4em}
+.card h3{font-size:20px;font-weight:900;letter-spacing:-.02em}
+.card h3 .who{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--dimmer);display:block;margin-bottom:.55em}
+.card p{color:var(--dim);font-size:15px;margin-top:.55em}
+
+/* ---------- devlog ---------- */
+.entry{border-top:1px solid var(--line);padding-top:2em;margin-top:3.2em;position:relative}
+.entry:first-of-type{border-top:0;padding-top:.6em;margin-top:1.8em}
+.meta{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.date{font:700 11.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--pink)}
+.chip{
+  font:700 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--dim);
+}
+.entry h3{font-size:clamp(21px,3.7vw,30px);font-weight:900;letter-spacing:-.03em;
+  line-height:1.14;margin-top:.6em;max-width:20em}
+.entry p{margin-top:1em;font-size:16.5px;max-width:40em}
+.entry p code{
+  font:600 14px/1 var(--mono);background:var(--panel2);border:1px solid var(--line2);
+  border-radius:5px;padding:2px 6px;color:var(--cyan);
+}
+blockquote{
+  margin-top:1.3em;padding:1em 1.25em;border-left:3px solid var(--pink);
+  background:rgba(239,76,134,.07);border-radius:0 9px 9px 0;
+  font-size:16.5px;font-style:italic;max-width:40em;
+}
+.next{
+  margin-top:1.7em;padding:.95em 1.15em;border:1px dashed var(--line);
+  border-radius:9px;font-size:15.5px;color:var(--dim);max-width:44em;
+}
+.next b{font-weight:800;color:var(--ink)}
+
+/* ---------- playtest ---------- */
+#playtest{scroll-margin-top:66px}
+.ask{
+  border:1px solid var(--line);border-radius:18px;background:var(--panel);
+  padding:clamp(24px,4.4vw,44px);margin-top:2.2em;
+}
+.asklist{list-style:none;margin-top:1.5em;display:grid;gap:.7em}
+.asklist li{position:relative;padding-left:1.5em;color:var(--dim);font-size:15.5px}
+.asklist li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+.formcard{
+  margin-top:2em;border-radius:14px;overflow:hidden;
+  border:3px solid #d8a52a;background:#f3ead2;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);
+}
+.formcard .bar{
+  background:linear-gradient(#3d97d8,#2a72ae);color:#fff;
+  font:900 14px/1 system-ui;letter-spacing:.02em;
+  padding:13px 16px;border-bottom:3px solid #d8a52a;
+  display:flex;align-items:center;gap:9px;
+}
+.formcard .bar .dot{width:9px;height:9px;border-radius:50%;background:#f3ead2;flex:none}
+.formcard .inner{padding:6px 10px 10px}
+.formcard iframe{width:100%;border:0;display:block;min-height:640px}
+.fallback{font:600 13px/1.5 system-ui;color:#5d5646;padding:0 8px 12px;text-align:center}
+.fallback a{color:#a8461f}
+
+/* ---------- cleanup: watch, slop teaser, folded log ---------- */
+.btns.left{justify-content:flex-start;margin-top:1.4em}
+.slop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:30px;align-items:center}
+.slop img{width:100%;border:1px solid var(--line);border-radius:13px}
+.older{margin-top:2.6em}
+.older summary{cursor:pointer;font:800 15px/1 system-ui;padding:15px 22px;border:1px solid var(--line);border-radius:9px;display:inline-block}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:2.6em 0 4.5em;margin-top:2em}
+.frow{display:flex;gap:1.6em;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--dim)}
+.frow a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--pink);padding-bottom:1px}
+.frow a:hover{color:var(--pink)}
+.fnote{margin-top:1.4em;font:600 11.5px/1.6 var(--mono);color:var(--dimmer);max-width:44em}
+
+
+.policy{max-width:760px;padding:clamp(40px,7vw,80px) 0}
+.policy h1{font-size:clamp(36px,7vw,60px);font-weight:900;letter-spacing:-.04em;line-height:1.02;margin-top:.35em}
+.policy h2{font-size:26px;font-weight:900;letter-spacing:-.03em;margin-top:2.4em}
+.policy p{margin-top:.9em;font-size:17px}.policy .eyebrow{margin:0;font-size:11px}
+.policy img{width:100%;border:1px solid var(--line);border-radius:13px;margin-top:1.4em}
+.policy table{width:100%;border-collapse:collapse;margin-top:1.2em;font-size:15.5px}
+.policy td{border-top:1px solid var(--line);padding:.8em .8em .8em 0;vertical-align:top}.policy td:first-child{font-weight:800;width:7.5em}
+</style>
+</head><body>
+<nav class="nav"><div class="shell">
+  <a class="brand" href="./"><span class="dot"></span>doobies</a>
+  <a class="cta" href="./#playtest">Playtest it</a>
+</div></nav>
+<main class="shell policy">
+  <p class="eyebrow">AI policy</p>
+  <h1>This game is slop.</h1>
+  <p>We use AI for pretty much everything in Doobies. If that's a dealbreaker, now you know, and you didn't have to squint at anybody's fingers to find out.</p>
+
+  <h2>Who made what</h2>
+  <table>
+    <tr><td>Code</td><td>Claude. As of December 3, 2026, 292 of 399 commits are co-signed by it.</td></tr>
+    <tr><td>3D</td><td>All over the place. Neek modeled the Doobies. Claude made Roll in Blender, and the hands were backwards. <a href="https://youtu.be/xeyz9lh4uFw" target="_blank" rel="noopener">There's a video.</a></td></tr>
+    <tr><td>2D art</td><td>ChatGPT, then Neek fixes it in Photoshop.</td></tr>
+    <tr><td>Music</td><td>The new theme is Suno. The rest is Neek, live coding in TidalCycles.</td></tr>
+    <tr><td>Tests</td><td>Claude writes the tests, then Claude passes the tests. It once verified a minigame so bad it got deleted on sight.</td></tr>
+    <tr><td>Videos</td><td>Neek is really in them. Claude helps edit them.</td></tr>
+    <tr><td>This page</td><td>Come on.</td></tr>
+  </table>
+
+  <h2>What only people do</h2>
+  <table>
+    <tr><td>Voices</td><td>Neek, into a microphone. Those noises are organic.</td></tr>
+    <tr><td>Taste</td><td>Neek. Nothing counts as done until a person plays it and likes it.</td></tr>
+    <tr><td>Suffering</td><td>The playtesters.</td></tr>
+  </table>
+
+  <h2>Reviews</h2>
+  <img src="./media/slop/void-of-slop.png" loading="lazy" alt="Pinned YouTube comment: For the love of god don't use ai for any reason, our trust in your craft gets immediately lost because we can't know if one part of it is ai or the whole thing, please don't get lost in the void of slop">
+  <p>Fair. Here's the list. It's most of it.</p>
+  <img src="./media/slop/learn-blender.png" loading="lazy" alt="YouTube comment: Please no ai slop, I trust you can try and learn blender. Even if it's hard and your models suck at first, it's better than stealing from artists. I liked ai once myself, and I changed. I think you can too.">
+  <p>This is the nicest anyone has been about it. Neek does know Blender. The models still suck at first.</p>
+  <img src="./media/slop/ew.png" loading="lazy" alt="YouTube comment: ew ai slop">
+  <p>We're putting this on the box.</p>
+  <img src="./media/slop/more-slop.png" loading="lazy" alt="YouTube comment: you are painting over the slop WITH MORE SLOP.">
+  <p>Yes. That's the development process.</p>
+
+  <h2>Who we're stealing from</h2>
+  <p>AI doesn't make art out of nothing, and "stealing from artists" is a real complaint. So every once in a while, Neek is going to make a video trying to work out exactly who we're stealing from. Roll's design is first.</p>
+
+  <h2>What we promise</h2>
+  <p>We'll say what's AI. We won't pass it off as handmade. And if it's bad, we'll grade it on camera.</p>
+  <div class="btns left"><a class="btn" href="./#playtest">Help de-slop it</a><a class="btn ghost" href="https://www.youtube.com/playlist?list=PLOuOft0iEoF4" target="_blank" rel="noopener">&#9654; Watch the series</a></div>
+</main>
+</body></html>

@@ -21,7 +21,7 @@ const crypto = require('crypto');
 
 const POLL = process.env.POLL_ID || 'round1';
 const GAMES = [
-  'doobarkle', 'skunky-doobie', 'hot-potato', 'shrinking-raft',
+  'skunky-doobie', 'hot-potato', 'shrinking-raft',
   'blind-partner', 'tied-together', 'giant-stomp', 'trap-master'
 ];
 const IP_CAP = 12;
@@ -88,7 +88,7 @@ module.exports = async (req, res) => {
       const cmds = [['HGETALL', key('counts')]];
       if (validVoter(voter)) cmds.push(['HGET', key('voters'), voter]);
       const [flat, mine] = await redis(cmds);
-      return reply(res, 200, counts(flat), mine);
+      return reply(res, 200, counts(flat), GAMES.includes(mine) ? mine : null);
     }
 
     if (req.method !== 'POST') return res.status(405).json({ error: 'GET or POST' });
@@ -99,6 +99,10 @@ module.exports = async (req, res) => {
     const voter = body && body.voter;
     if (!GAMES.includes(game)) return res.status(400).json({ error: 'unknown game' });
     if (!validVoter(voter)) return res.status(400).json({ error: 'bad voter id' });
+
+    // Voted for a game that has since left the poll? Free them up to pick again.
+    const [old] = await redis([['HGET', key('voters'), voter]]);
+    if (old && !GAMES.includes(old)) await redis([['HDEL', key('voters'), voter]]);
 
     // Claim this browser's vote first. HSETNX only succeeds once per voter.
     const [claimed, already] = await redis([
